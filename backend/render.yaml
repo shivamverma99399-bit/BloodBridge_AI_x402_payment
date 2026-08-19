@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: bloodbridge-ai-backend
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: USDC_ASA_ID
+        value: "10458941"
+      - key: RECEIVER_ADDRESS
+        sync: false
+      - key: PAYMENT_AMOUNT
+        value: "5000"
+      - key: INDEXER_RPC
+        value: "https://testnet-api.algonode.cloud/v2/transactions"
+      - key: ALGOD_RPC
+        value: "https://testnet-api.algonode.cloud"
+      - key: FACILITATOR_URL
+        value: "https://facilitator.goplausible.xyz"
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
