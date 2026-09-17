@@ -1,132 +1,222 @@
-# 🩸 BloodBridge AI – Hospital Blood Bank Information System (HIS) & Predictive Intelligence Platform
+# BloodBridge AI – x402-powered Blood Supply Intelligence Platform
 
-> **BloodBridge AI** is an enterprise-grade AI Intelligence Layer that integrates seamlessly with existing Hospital Information Systems (HIS) via secure REST APIs. It empowers hospital staff with day-to-day blood bank operational tools while providing predictive decision support for shortage forecasting, expiration risk mitigation, emergency trauma dispatch, and smart redistribution.
+BloodBridge AI is a full-stack hospital blood system prototype that combines a Next.js frontend, a FastAPI backend, and x402-style micropayment protection for premium AI intelligence endpoints. The platform models a modern blood-bank command center for forecasting shortages, tracking expiry risk, optimizing redistribution, and supporting clinical decision-making.
 
----
+## Highlights
 
-## 🏛️ System Architecture
+- Hospital blood inventory and operations dashboard
+- AI-driven shortage and demand forecasting
+- Expiry and spoilage risk detection
+- Smart redistribution logic for inter-hospital transfer planning
+- Emergency-response allocation support
+- Clinical explainability and compatibility checks
+- x402 micropayment gating for paid AI endpoints
+- Developer portal and API usage analytics
 
-BloodBridge AI is structured as a **2-Layer Enterprise System**:
+## Tech Stack
+
+- Frontend: Next.js 14, React, TypeScript, Tailwind CSS
+- Backend: FastAPI, Python 3.10+
+- Data layer: Supabase-ready client integration
+- Payment layer: Algorand TestNet x402-style micropayments
+- Deployment: Vercel + Render
+
+## Project Structure
 
 ```text
-                                  Hospital Staff
-                                        │
-                                        ▼
-    ┌─────────────────────────────────────────────────────────────────────────┐
-    │  LAYER 1: TRANSACTIONAL HOSPITAL INFORMATION SYSTEM (HIS)               │
-    │  (Clinical Operational Workspace - /hospital/clinical)                  │
-    │  • Registered Blood Donation Intake & Barcode Printing (BAR-xxxxxx)     │
-    │  • Live Barcoded Blood Inventory Master Register                        │
-    │  • Patient Transfusion Request Approval Queue                           │
-    │  • Real-Time Inventory Audit Transactions Log                           │
-    └─────────────────────────────────────────────────────────────────────────┘
-                                        │
-                                        │ HL7 FHIR / REST API Telemetry Sync
-                                        ▼
-    ┌─────────────────────────────────────────────────────────────────────────┐
-    │  LAYER 2: BLOODBRIDGE AI PREDICTIVE INTELLIGENCE SUITE                  │
-    │  (AI Analytics & Command Center - /hospital)                            │
-    │  • 14-Day Stock Depletion Velocity & Shortage Forecasting               │
-    │  • Near Expiry Waste Risk Analysis & FIFO Dispatch Optimization       │
-    │  • Emergency Multi-Hub Trauma Corridor Dispatch                         │
-    │  • Smart Inter-Hospital Supply Redistribution Routes                    │
-    └─────────────────────────────────────────────────────────────────────────┘
+.
+├── app/                              # Next.js App Router frontend
+│   ├── dashboard/
+│   ├── docs/
+│   ├── hospital/
+│   ├── login/
+│   ├── signup/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/                       # Reusable UI components
+│   ├── hospital/
+│   ├── CodeBlock.tsx
+│   ├── Footer.tsx
+│   ├── InteractivePlayground.tsx
+│   └── Navbar.tsx
+├── lib/                              # Shared frontend utilities
+│   ├── api-client.ts
+│   ├── api-data.ts
+│   ├── his-api.ts
+│   ├── hospital-store.ts
+│   ├── hospital-transaction-store.ts
+│   ├── supabase.ts
+│   └── x402-client.ts
+├── store/                            # Zustand stores
+│   └── aiStore.ts
+├── supabase/                         # Schema + database artifacts
+│   └── schema.sql
+├── backend/                          # FastAPI application
+│   ├── app/
+│   │   ├── ai/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── engines/
+│   │   ├── middleware/
+│   │   ├── repositories/
+│   │   ├── schemas/
+│   │   └── services/
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── render.yaml
+│   ├── test_suite.py
+│   └── .env.example
+├── .env.example                      # Frontend env template
+├── DEPLOYMENT.md                     # Deployment instructions
+├── package.json
+├── package-lock.json
+├── next.config.mjs
+├── render.yaml
+├── tailwind.config.ts
+├── tsconfig.json
+├── vercel.json
+├── README.md
+└── .gitignore
 ```
 
----
+## Application Flow
 
-## 🚀 Quick Start Guide
+The repository contains two main runtime layers:
 
-### Prerequisites
-- **Node.js**: v18.x or higher
-- **Python**: v3.10 or higher
-- **Package Manager**: `npm` and `pip`
+1. Frontend (Next.js)
+   - landing page and developer portal
+   - hospital operational dashboard
+   - AI command center pages
+   - x402 payment flow and key management screens
 
----
+2. Backend (FastAPI)
+   - exposes AI prediction and analytics endpoints under `/api/v1`
+   - validates payment state for premium routes using x402 middleware
+   - logs telemetry and exposes health/docs endpoints
 
-### 1. Run the FastAPI Backend Server
+## Local Development
 
-```bash
-# Navigate to the backend directory
-cd backend
-
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Start the FastAPI server (Runs on Port 8000)
-uvicorn main:app --reload --port 8000
-```
-- **Backend API Health Check**: [http://localhost:8000/health](http://localhost:8000/health)
-- **FastAPI Interactive Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
-
----
-
-### 2. Run the Next.js Frontend Application
+### 1) Install frontend dependencies
 
 ```bash
-# In the project root directory
 npm install
+```
 
-# Start the Next.js development server (Runs on Port 3000)
+### 2) Run the frontend
+
+```bash
 npm run dev
 ```
 
----
+The app will be available at:
 
-## 🌐 Application URL Directory
+- http://localhost:3000
 
-| Module | URL | Description |
-| :--- | :--- | :--- |
-| **Business Website** | [http://localhost:3000](http://localhost:3000) | Landing page & platform overview |
-| **Developer Portal** | [http://localhost:3000/dashboard](http://localhost:3000/dashboard) | Live backend API usage analytics & key management |
-| **Connected Apps** | [http://localhost:3000/dashboard/connected-apps](http://localhost:3000/dashboard/connected-apps) | Connected hospital HIS applications monitor |
-| **Layer 1: Clinical HIS Workspace** | [http://localhost:3000/hospital/clinical](http://localhost:3000/hospital/clinical) | Unified Blood Bank Operational Workspace |
-| **Layer 2: AI Command Center** | [http://localhost:3000/hospital](http://localhost:3000/hospital) | Read-only AI decision support & triage |
-| **Layer 2: Shortage & Demand** | [http://localhost:3000/hospital/predictions](http://localhost:3000/hospital/predictions) | 14-day depletion velocity & surgical load forecasts |
-| **Layer 2: Near Expiry Risk** | [http://localhost:3000/hospital/expiry](http://localhost:3000/hospital/expiry) | Cold-chain waste mitigation & FIFO triage |
-| **Layer 2: Emergency Dispatch** | [http://localhost:3000/hospital/emergency](http://localhost:3000/hospital/emergency) | Mass casualty multi-hub surge fulfillment |
-| **Layer 2: Smart Redistribution** | [http://localhost:3000/hospital/redistribution](http://localhost:3000/hospital/redistribution) | Inter-hospital transfer route optimization |
-| **Layer 2: API Setup** | [http://localhost:3000/hospital/integration](http://localhost:3000/hospital/integration) | REST API connection verification |
-| **Layer 2: Audit Activity Log** | [http://localhost:3000/hospital/activity](http://localhost:3000/hospital/activity) | Live FastAPI telemetry log & Request ID tracer |
+### 3) Set up the backend
 
----
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-## 🛠️ Key Features & Capabilities
+### 4) Run the backend
 
-### 🏥 Layer 1: Single Clinical HIS Workspace
-- **Operational KPIs**: Today's Donations, Blood Issued Today, Pending Requests, Near Expiry Units, Emergency Requests, Available Units.
-- **Quick Action Modals**: `Register Donation`, `Issue Blood Unit`, `Receive Shipment`, `Return Blood Unit`, `Discard Expired Unit`, and `[⚡ Analyze with BloodBridge AI]`.
-- **Interactive Inventory Register**: Row actions for **View**, **Edit**, **Issue**, **Transfer**, and **Delete**.
-- **Donor Intake Form**: Generates unique unit IDs and barcodes (`BAR-xxxxxx`) that append to live inventory.
-- **Transfusion Request Queue**: Patient blood requests with `Approve`, `Reject`, and `Issue Blood` actions.
+```bash
+uvicorn main:app --reload --port 8000
+```
 
-### 🤖 Layer 2: BloodBridge AI Intelligence Suite
-- **Depletion Velocity Model**: Analyzes current stock against 84 scheduled surgical procedures to predict stockout dates (e.g. O-NEG shortage on Day 3).
-- **Expiration Risk Audit**: Evaluates barcoded units in hospital fridges for FIFO priority and inter-hospital transfer recommendations.
-- **Emergency Trauma Corridor**: Multi-hub surge dispatch for trauma incidents with real-time ETA and cold-chain temperature tracking.
+The backend will be available at:
 
-### 📊 Developer Portal & REST API Analytics
-- **Live Backend Synchronization**: `GET /api/v1/analytics/usage` returns real API request counts, recent telemetry call logs, and SLA latency.
-- **Connected Applications**: Displays active connection status, latency SLAs, and request telemetry for *Metro Health System HIS*.
+- http://localhost:8000/health
+- http://localhost:8000/docs
 
----
+## Environment Variables
 
-## 🚢 Deployment Guide
+Use the sample environment files as a starting point:
 
-### Backend Deployment (Render)
-The repository includes a ready `backend/render.yaml` configuration file for deploying to **Render**:
-1. Connect repository to [Render](https://render.com).
-2. Create a new **Web Service** targeting the `/backend` root.
-3. Build Command: `pip install -r requirements.txt`
-4. Start Command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+- Root frontend template: `.env.example`
+- Backend template: `backend/.env.example`
 
-### Frontend Deployment (Vercel)
-1. Import repository on [Vercel](https://vercel.com).
-2. Set Environment Variables:
-   - `NEXT_PUBLIC_API_URL`: Your deployed FastAPI backend URL
-3. Deploy! Next.js App Router will generate all static and dynamic routes.
+### Frontend variables
 
----
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-supabase-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+NEXT_PUBLIC_USDC_ASA_ID=10458941
+NEXT_PUBLIC_RECEIVER=YOUR_ALGORAND_TESTNET_RECEIVER_ADDRESS_58_CHARS
+NEXT_PUBLIC_PRICE=0.005
+NEXT_PUBLIC_PAYMENT_AMOUNT=5000
+NEXT_PUBLIC_ALGOD_RPC=https://testnet-api.algonode.cloud
+NEXT_PUBLIC_FACILITATOR_URL=https://facilitator.goplausible.xyz
+NEXT_PUBLIC_BACKEND_URL=http://localhost:8000
+```
 
-## 📄 License
-This project is licensed under the MIT License - see the `LICENSE` file for details.
+### Backend variables
+
+```env
+USDC_ASA_ID=10458941
+RECEIVER_ADDRESS=YOUR_ALGORAND_TESTNET_RECEIVER_ADDRESS_58_CHARS
+PAYMENT_AMOUNT=5000
+ALGOD_RPC=https://testnet-api.algonode.cloud
+INDEXER_RPC=https://testnet-api.algonode.cloud/v2/transactions
+FACILITATOR_URL=https://facilitator.goplausible.xyz
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+```
+
+## API Capabilities
+
+The backend includes AI and operational endpoints for:
+
+- shortage prediction
+- demand forecasting
+- expiry risk analysis
+- redistribution recommendations
+- emergency response planning
+- explainability output for clinical decisions
+- blood compatibility/crossmatch validation
+- clinical copilot briefing generation
+- donor outreach prioritization
+- analytics and usage telemetry
+
+These endpoints are mounted under the FastAPI v1 router and are surfaced in the docs at `/docs`.
+
+## x402 Payment Flow
+
+Premium AI routes are protected by a payment middleware that checks for validated Algorand TestNet settlement before granting access. This allows the platform to gate high-value inference endpoints using USDC-backed micropayments while keeping the rest of the app available for browsing and non-transactional flows.
+
+Typical flow:
+
+1. Client requests a paid AI route
+2. Backend returns HTTP 402 Payment Required
+3. Client submits a payment transaction ID
+4. Backend verifies it against the configured network and facilitator
+5. Route is unlocked and the result is returned
+
+## Deployment
+
+For full deployment instructions, see:
+
+- `DEPLOYMENT.md`
+
+The repo is structured for:
+
+- frontend deployment on Vercel
+- backend deployment on Render
+- x402 micropayment configuration against Algorand TestNet
+
+## Useful URLs
+
+Local development:
+
+- Frontend: http://localhost:3000
+- Backend health: http://localhost:8000/health
+- Backend docs: http://localhost:8000/docs
+
+## Notes
+
+This repository is a prototype / product demo focused on blood-bank operations and AI support. It is designed to demonstrate the interaction between hospital workflows, API-driven intelligence, and on-chain micropayment enforcement.
+
